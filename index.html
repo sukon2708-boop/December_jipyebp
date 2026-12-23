@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>JIPYEBP | ระบบจัดการและสรุปยอดขาย</title>
+
+    <!-- Google Font : Prompt -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Snow -->
+    <div id="snow"></div>
+
+    <div class="container">
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="logo-box">
+                    <img
+                        src="./logo.png"
+                        alt="Logo"
+                        class="logo"
+                    >
+                </div>
+
+                <div class="brand-info">
+                    <div class="brand-subtitle">
+                        ระบบจัดการและสรุปยอดขาย
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <button
+                    class="btn btn-light"
+                    id="exportBtn"
+                >
+                    สำรองข้อมูล
+                </button>
+
+                <button
+                    class="btn btn-light"
+                    id="importBtn"
+                >
+                    นำเข้าข้อมูล
+                </button>
+
+                <button
+                    class="btn btn-primary"
+                    id="addBtn"
+                >
+                    เพิ่มออเดอร์
+                </button>
+
+                <input
+                    type="file"
+                    id="importFile"
+                    accept=".json"
+                    hidden
+                >
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             HERO
+        ========================== -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    ยอดขายรวมทั้งหมด
+                </div>
+
+                <div
+                    class="hero-total"
+                    id="totalSales"
+                >
+                    ฿0
+                </div>
+
+                <div
+                    class="hero-date"
+                    id="latestDate"
+                >
+                    -
+                </div>
+
+            </div>
+
+
+            <!-- Christmas Image -->
+            <div class="hero-christmas">
+
+                <img
+                    src="./christmas.png"
+                    alt="Christmas"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SUMMARY CARDS
+        ========================== -->
+        <section class="summary-grid">
+
+            <!-- Orders -->
+            <div class="summary-card">
+
+                <div class="summary-icon pink">
+                    #
+                </div>
+
+                <div class="summary-content">
+
+                    <div class="summary-label">
+                        จำนวนออเดอร์
+                    </div>
+
+                    <div
+                        class="summary-value"
+                        id="totalOrders"
+                    >
+                        0
+                    </div>
+
+                    <div class="summary-sub">
+                        รายการทั้งหมด
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Weekly Average -->
+            <div class="summary-card">
+
+                <div class="summary-icon green">
+                    ฿
+                </div>
+
+                <div class="summary-content">
+
+                    <div class="summary-label">
+                        เฉลี่ยต่อสัปดาห์
+                    </div>
+
+                    <div
+                        class="summary-value"
+                        id="weeklyAverage"
+                    >
+                        ฿0
+                    </div>
+
+                    <div class="summary-sub">
+                        คำนวณจากข้อมูลจริง
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Daily Average -->
+            <div class="summary-card">
+
+                <div class="summary-icon orange">
+                    D
+                </div>
+
+                <div class="summary-content">
+
+                    <div class="summary-label">
+                        เฉลี่ยต่อวัน
+                    </div>
+
+                    <div
+                        class="summary-value"
+                        id="dailyAverage"
+                    >
+                        ฿0
+                    </div>
+
+                    <div class="summary-sub">
+                        คำนวณจากวันที่มีข้อมูล
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Best Product -->
+            <div class="summary-card">
+
+                <div class="summary-icon purple">
+                    #
+                </div>
+
+                <div class="summary-content">
+
+                    <div class="summary-label">
+                        ขายดีที่สุด
+                    </div>
+
+                    <div
+                        class="summary-value product-best"
+                        id="bestProduct"
+                    >
+                        -
+                    </div>
+
+                    <div
+                        class="summary-sub"
+                        id="bestProductCount"
+                    >
+                        0 ออเดอร์
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TWO COLUMN INFORMATION
+        ========================== -->
+        <section class="two-column">
+
+            <!-- Best Selling -->
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>สินค้าขายดี</h2>
+
+                        <p>
+                            เรียงจากจำนวนออเดอร์มากที่สุด
+                        </p>
+                    </div>
+
+                    <div class="panel-dot"></div>
+
+                </div>
+
+                <div
+                    id="ranking"
+                    class="ranking-list"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- Daily Sales -->
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>ยอดขายรายวัน</h2>
+
+                        <p>
+                            ยอดรวมของแต่ละวัน
+                        </p>
+                    </div>
+
+                    <div class="panel-dot"></div>
+
+                </div>
+
+                <div
+                    id="dailySummary"
+                    class="daily-list"
+                >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ORDER MANAGEMENT
+        ========================== -->
+        <section class="panel order-panel">
+
+            <div class="panel-header order-header">
+
+                <div>
+
+                    <h2>
+                        รายการออเดอร์
+                    </h2>
+
+                    <p>
+                        จัดการข้อมูลการสั่งซื้อทั้งหมด
+                    </p>
+
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    id="addBtn2"
+                >
+                    เพิ่มออเดอร์
+                </button>
+
+            </div>
+
+
+            <!-- Filters -->
+            <div class="filters">
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="ค้นหาสินค้า..."
+                    >
+
+                </div>
+
+                <div class="date-filter">
+
+                    <input
+                        type="date"
+                        id="filterDate"
+                    >
+
+                </div>
+
+                <button
+                    class="btn btn-light"
+                    id="clearFilter"
+                >
+                    ล้างตัวกรอง
+                </button>
+
+            </div>
+
+
+            <!-- Table -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                วันที่
+                            </th>
+
+                            <th>
+                                สินค้า
+                            </th>
+
+                            <th>
+                                ราคา
+                            </th>
+
+                            <th>
+                                เพิ่มเติม
+                            </th>
+
+                            <th>
+                                ตัดคลิป
+                            </th>
+
+                            <th>
+                                รวม
+                            </th>
+
+                            <th>
+                                จัดการ
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CHARTS
+        ========================== -->
+        <section class="charts-grid">
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <h2>
+                            กราฟยอดขายรายวัน
+                        </h2>
+
+                        <p>
+                            แสดงยอดขายตามวันที่
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="salesChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <h2>
+                            จำนวนออเดอร์ตามสินค้า
+                        </h2>
+
+                        <p>
+                            เปรียบเทียบสินค้าที่ขาย
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="productChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+        <footer>
+
+            <div>
+                JIPYEBP Sales Dashboard
+            </div>
+
+            <div>
+                ข้อมูลถูกบันทึกอัตโนมัติในเครื่องนี้
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =========================
+         MODAL
+    ========================== -->
+    <div
+        class="modal"
+        id="modal"
+    >
+
+        <div class="modal-overlay"></div>
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="modalTitle">
+                        เพิ่มออเดอร์
+                    </h2>
+
+                    <p>
+                        กรอกข้อมูลรายการสั่งซื้อ
+                    </p>
+
+                </div>
+
+                <button
+                    class="modal-close"
+                    id="closeModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="orderForm">
+
+                <input
+                    type="hidden"
+                    id="orderId"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="orderDate">
+                        วันที่
+                    </label>
+
+                    <input
+                        type="date"
+                        id="orderDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="orderItem">
+                        สินค้า
+                    </label>
+
+                    <input
+                        type="text"
+                        id="orderItem"
+                        placeholder="เช่น sswk"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="orderPrice">
+                            ราคา
+                        </label>
+
+                        <input
+                            type="number"
+                            id="orderPrice"
+                            min="0"
+                            step="1"
+                            value="0"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="orderExtra">
+                            เพิ่มเติม
+                        </label>
+
+                        <input
+                            type="number"
+                            id="orderExtra"
+                            min="0"
+                            step="1"
+                            value="0"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="orderClip">
+                        ตัดคลิป
+                    </label>
+
+                    <input
+                        type="number"
+                        id="orderClip"
+                        min="0"
+                        step="1"
+                        value="0"
+                    >
+
+                </div>
+
+
+                <div class="total-preview">
+
+                    <span>
+                        ยอดรวม
+                    </span>
+
+                    <strong id="preview">
+                        ฿0
+                    </strong>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        id="cancelModal"
+                    >
+                        ยกเลิก
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        บันทึกข้อมูล
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+    <div
+        class="toast"
+        id="toast"
+    >
+        บันทึกข้อมูลเรียบร้อย
+    </div>
+
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main JS -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
